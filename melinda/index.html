@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Een ster voor jou · Een kerstgroet van Melinda</title>
+<meta name="description" content="Melinda heeft een kerstverrassing voor je. Tik op de gouden ster.">
+<meta property="og:title" content="Een ster voor jou · Een kerstgroet van Melinda">
+<meta property="og:description" content="Ik heb een kerstverrassing voor je. Tik op de gouden ster!">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://o13ey.github.io/kerstgroet/melinda/">
+<meta property="og:image" content="https://o13ey.github.io/kerstgroet/melinda/kerstgroet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Een gouden ster boven een besneeuwde gracht met een vosje.">
+<meta name="theme-color" content="#031936">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffcf65' d='M16 0L21 11L32 12L23 20L26 31L16 25L6 31L9 20L0 12L11 11Z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Cormorant;src:url(../CormorantGaramond_400Regular.ttf)}
+@font-face{font-family:Cormorant;src:url(../CormorantGaramond_400Regular_Italic.ttf);font-style:italic}
+@font-face{font-family:Jost;src:url(../Jost_400Regular.ttf)}
+@font-face{font-family:Hand;src:url(../Caveat_400Regular.ttf)}
+*{box-sizing:border-box}
+body,main{margin:0;background:#031936;color:#fff5d9;overflow:hidden}
+main{position:fixed;inset:0;background:url(../winter.webp) 50% bottom/cover no-repeat}
+@media(max-aspect-ratio: 4/5){main{background-image:url(../gracht.webp);background-size:100% 100%}}
+@media(max-aspect-ratio: 11/20){main{background-size:cover}}
+@media(min-aspect-ratio:16/9){main{background-size:100% 100%}}
+canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+button{cursor:pointer;touch-action:manipulation;color:inherit;background:none;padding:0;border:0;position:absolute;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #ffdb8c;outline-offset:6px}
+#open{left:50%;transform:translateX(-50%);width:min(58vw,44vh);height:31%;top:28%;border-radius:45%}
+.tool{top:max(18px,env(safe-area-inset-top));height:44px;width:44px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffefbe70;background:#061f4380}
+.tool:hover,.tool:focus-visible{background:#244464}
+#sound{right:max(18px,env(safe-area-inset-right))}
+#again{left:max(18px,env(safe-area-inset-left))}
+svg{width:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+[hidden],#sound[aria-pressed=true] .muted,#sound[aria-pressed=false] .on{display:none}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<h1 class="sr">Een ster voor jou, van Melinda</h1>
+<canvas role="img" aria-label="Een vosje met een rode sjaal kijkt vanaf de besneeuwde gracht naar een gouden ster boven de verlichte huizen."></canvas>
+<button id="open" aria-label="Tik op de ster om de kerstwens te openen"></button>
+<button id="again" class="tool" hidden title="Opnieuw bekijken" aria-label="Opnieuw bekijken"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+<button id="sound" class="tool" aria-label="Muziek" aria-pressed="true" title="Muziek uitzetten"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="on" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path class="muted" d="M16 9L22 15M16 15L22 9"/></svg></button>
+<div role="status" class="sr"></div>
+<audio src="../ster.mp3" preload="auto"></audio>
+</main>
+<script src="hemel.js"></script>
+<script>
+const el=s=>document.querySelector(s),canvas=el('canvas'),ctx=canvas.getContext('2d'),bell=el('audio'),trigger=el('#open'),reset=el('#again'),sound=el('#sound');
+let opened=null,enabled=true,rendered=0;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const loadFonts=Promise.all(['32px Cormorant','italic 32px Cormorant','32px Jost','32px Hand'].map(s=>document.fonts.load(s)));
+function draw(t){
+ const still=reduced.matches;
+ const age=opened===null?-1:still?3:(t-opened)/1000;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+ const scale=canvas.height/1000;ctx.scale(scale,scale);
+ winter(ctx,canvas.width/scale,still?0:t/1000,age,false,still);
+}
+function resize(){
+ const ratio=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(canvas.clientWidth*ratio);canvas.height=Math.round(canvas.clientHeight*ratio);
+ draw(performance.now())
+}
+function tick(t){if(!reduced.matches&&t-rendered>32){rendered=t;draw(t)}requestAnimationFrame(tick)}
+function play(){bell.currentTime=0;bell.play().catch(()=>{setSound(false)})}
+function setSound(v){enabled=v;sound.setAttribute('aria-pressed',String(v));sound.title=v?'Muziek uitzetten':'Muziek aanzetten';if(!v)bell.pause()}
+sound.onclick=()=>{setSound(!enabled);if(enabled)play()};
+trigger.onclick=()=>{
+ opened=performance.now();trigger.hidden=true;reset.hidden=false;
+ el('[role=status]').textContent='Fijne kerstdagen! Tussen al die lichtjes is er één voor jou. Gewoon, omdat ik aan je denk. Liefs, Melinda.';
+ if(enabled)play();draw(opened);reset.focus({preventScroll:true})
+};
+reset.onclick=()=>{opened=null;bell.pause();trigger.hidden=false;reset.hidden=true;el('[role=status]').textContent='';draw(performance.now());trigger.focus({preventScroll:true})};
+window.addEventListener('resize',resize);reduced.addEventListener('change',resize);
+resize();loadFonts.then(resize,resize);requestAnimationFrame(tick);
+</script>
+</body></html>
