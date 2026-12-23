@@ -102,12 +102,12 @@ function winter(c,w,t,age,automatic=false,reduced=false){
    c.font='italic '+fs+'px Cormorant';let total=part+c.measureText('vrienden').width;
    c.scale(min(1,w*.93/total),1);c.font=fs+'px Cormorant';c.fillText('Voor mijn ',-total/2,0);
    c.font='italic '+fs+'px Cormorant';c.fillStyle=gold;c.fillText('vrienden',part-total/2,0);c.restore();
-   if(!automatic)type('Tik op de ster',mob?570:555,min(30,w*.055)+'px Jost',white,w*.8,left,1.1);
+   if(!automatic)type('Tik op de gouden ster',mob?570:555,min(30,w*.055)+'px Jost',white,w*.8,left,1.1);
  }
  if(show>0){
    type('Fijne kerst, mannen!',208+10*(1-show),'italic '+min(96,w*.125)+'px Cormorant',gold,w*.905,show);
    let body=min(30,w*.049);
-   const regels=["‘Ik blijf maar een uurtje.’","En dan zijn we ineens de laatsten.","Op nog veel van die avonden samen!","Blij met jullie als vrienden!"];
+   const regels=["We moeten nog samen wat gaan drinken!","Ik blijf maar een uurtje, hoor…","Jullie weten hoe dat afloopt.","Wanneer kunnen jullie?"];
    regels.forEach((regel,i)=>type(regel,271+i*body*1.39+(i===3?9:0),body+'px Jost',i===3?gold:white,w*.925,ease((age-.86-i*.17)/.45)));
    const b=ease((age-1.65)/.63),ss=min(64,w*.1);
    c.save();c.translate(mid,500);c.rotate(-.055);c.translate(-mid,-500);

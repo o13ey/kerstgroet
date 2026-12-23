@@ -6,7 +6,7 @@
 <title>Voor mijn vrienden · Een kerstgroet van Corvin</title>
 <meta name="description" content="Corvin heeft een kerstverrassing voor jullie. Tik op de gouden ster.">
 <meta property="og:title" content="Voor mijn vrienden · Een kerstgroet van Corvin">
-<meta property="og:description" content="Ik heb een kerstverrassing voor jullie. Tik op de gouden ster!">
+<meta property="og:description" content="Mannen, tik op de gouden ster! Wie gaat er mee wat drinken?">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:url" content="https://o13ey.github.io/kerstgroet/vrienden/">
@@ -45,13 +45,13 @@ svg{width:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoi
 <main>
 <h1 class="sr">Voor mijn vrienden, van Corvin</h1>
 <canvas role="img" aria-label="Een vosje met een rode sjaal kijkt vanaf de besneeuwde gracht naar een gouden ster boven de verlichte huizen."></canvas>
-<button id="open" aria-label="Tik op de ster om de kerstwens te openen"></button>
+<button id="open" aria-label="Tik op de gouden ster om de kerstwens te openen"></button>
 <button id="again" class="tool" hidden title="Opnieuw bekijken" aria-label="Opnieuw bekijken"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
 <button id="sound" class="tool" aria-label="Muziek" aria-pressed="true" title="Muziek uitzetten"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="on" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path class="muted" d="M16 9L22 15M16 15L22 9"/></svg></button>
 <div role="status" class="sr"></div>
 <audio src="../ster.mp3" preload="auto"></audio>
 </main>
-<script src="hemel.js"></script>
+<script src="hemel.js?v=2"></script>
 <script>
 const el=s=>document.querySelector(s),canvas=el('canvas'),ctx=canvas.getContext('2d'),bell=el('audio'),trigger=el('#open'),reset=el('#again'),sound=el('#sound');
 let opened=null,enabled=true,rendered=0;
@@ -75,7 +75,7 @@ function setSound(v){enabled=v;sound.setAttribute('aria-pressed',String(v));soun
 sound.onclick=()=>{setSound(!enabled);if(enabled)play()};
 trigger.onclick=()=>{
  opened=performance.now();trigger.hidden=true;reset.hidden=false;
- el('[role=status]').textContent='Fijne kerst, mannen! ‘Ik blijf maar een uurtje.’ En dan zijn we ineens de laatsten. Op nog veel van die avonden samen! Blij met jullie als vrienden! Jullie maat, Corvin.';
+ el('[role=status]').textContent='Fijne kerst, mannen! We moeten nog samen wat gaan drinken! Ik blijf maar een uurtje, hoor… Jullie weten hoe dat afloopt. Wanneer kunnen jullie? Jullie maat, Corvin.';
  if(enabled)play();draw(opened);reset.focus({preventScroll:true})
 };
 reset.onclick=()=>{opened=null;bell.pause();trigger.hidden=false;reset.hidden=true;el('[role=status]').textContent='';draw(performance.now());trigger.focus({preventScroll:true})};
